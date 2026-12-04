@@ -1,0 +1,15 @@
+{
+  "name": "tmss-pos-mobile-apk",
+  "version": "1.0.0",
+  "description": "Mobile APK wrapper connected to Laravel POS Terminal for POS users",
+  "scripts": {
+    "cap:add:android": "npx cap add android",
+    "cap:sync": "npx cap sync android",
+    "cap:open": "npx cap open android"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.0.0",
+    "@capacitor/core": "^6.0.0",
+    "@capacitor/android": "^6.0.0"
+  }
+}

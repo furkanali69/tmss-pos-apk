@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>TMSS POS Terminal</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 20px;
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+    }
+    h1 { margin: 0 0 8px; font-size: 22px; color: #34d399; }
+    p { margin: 0 0 18px; font-size: 14px; color: #cbd5e1; line-height: 1.5; }
+    label { display: block; font-size: 13px; margin-bottom: 6px; color: #94a3b8; }
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #fff;
+      font-size: 15px;
+      margin-bottom: 14px;
+    }
+    .btn {
+      width: 100%;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 10px;
+      background: #10b981;
+      color: #052e16;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .btn:hover { background: #34d399; }
+    .status {
+      margin-top: 14px;
+      font-size: 13px;
+      color: #fbbf24;
+      min-height: 18px;
+    }
+    .hint {
+      margin-top: 16px;
+      font-size: 12px;
+      color: #94a3b8;
+      border-top: 1px solid #334155;
+      padding-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>POS Terminal Launcher</h1>
+    <p>আপনার Laravel POS সার্ভারের ঠিকানা দিন (যেমন লোকাল PC-এর IP বা লাইভ ডোমেইন)। সেভ করলে সরাসরি <strong>POS</strong> স্ক্রিনে নিয়ে যাবে।</p>
+
+    <label for="serverUrl">POS Server URL</label>
+    <input id="serverUrl" type="url" placeholder="http://192.168.0.105">
+
+    <button class="btn" id="connectBtn">POS চালু করুন</button>
+    <div class="status" id="statusMsg"></div>
+
+    <div class="hint">
+      <strong>টিপস:</strong> মোবাইলে চালালে PC-এর <code>localhost</code> বা <code>127.0.0.1</code> কাজ করবে না; একই Wi-Fi-তে PC-এর IPv4 অ্যাড্রেস (যেমন <code>http://192.168.1.50:8000</code>) অথবা লাইভ ওয়েবসাইটের URL ব্যবহার করুন।
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'tmss_pos_server_base_url_v1';
+    const inputEl = document.getElementById('serverUrl');
+    const statusEl = document.getElementById('statusMsg');
+    const btnEl = document.getElementById('connectBtn');
+
+    function normalizePosUrl(raw) {
+      let val = (raw || '').trim();
+      if (!val) return '';
+      if (!/^https?:\/\//i.test(val)) {
+        val = 'http://' + val;
+      }
+      val = val.replace(/\/+$/, '');
+      if (!/\/pos\/terminal$/i.test(val)) {
+        val = val + '/pos/terminal';
+      }
+      return val;
+    }
+
+    function goToTerminal(baseUrl) {
+      const target = normalizePosUrl(baseUrl);
+      if (!target) return;
+      statusEl.textContent = 'POS টার্মিনালের সাথে সংযোগ হচ্ছে...';
+      window.location.replace(target);
+    }
+
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      inputEl.value = saved;
+      goToTerminal(saved);
+    }
+
+    btnEl.addEventListener('click', () => {
+      const raw = inputEl.value.trim();
+      if (!raw) {
+        statusEl.textContent = 'অনুগ্রহ করে সার্ভার URL লিখুন।';
+        return;
+      }
+      localStorage.setItem(STORAGE_KEY, raw);
+      goToTerminal(raw);
+    });
+  </script>
+</body>
+</html>

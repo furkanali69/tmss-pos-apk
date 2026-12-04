@@ -1,0 +1,16 @@
+{
+  "appId": "com.tmss.pos.terminal",
+  "appName": "TMSS POS",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": true,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": true
+  },
+  "server": {
+    "cleartext": true,
+    "allowNavigation": [
+      "*"
+    ]
+  }
+}
